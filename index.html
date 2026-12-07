@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Mercadinho Opção — Jardim Primavera, Camaragibe. Faça seu pedido online e receba em casa. Entrega a partir de R$ 50,00 na região.">
+<link rel="icon" href="data:,">
+<title>Mercadinho Opção — Peça e receba em casa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1da631; --green-2:#2ec44a; --green-dark:#0f7a22; --green-deep:#0b4d18;
+  --lime:#dff5b8; --lime-2:#eefbd6;
+  --red:#e42313; --red-dark:#b91409;
+  --bg:#f6faef; --surface:#ffffff; --surface-2:#f0f7e6;
+  --ink:#172515; --muted:#5b6b58; --line:#dcead0;
+  --yellow:#ffc531;
+  --shadow:0 10px 30px rgba(20,80,25,.12);
+  --radius:20px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e170d; --surface:#172416; --surface-2:#1d2f1a;
+    --ink:#edf7e8; --muted:#a9bfa3; --line:#2b4227;
+    --lime:#223d18; --lime-2:#1c3316;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+button,[role="button"]{min-height:44px}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* top bar */
+.topbar{background:var(--green-deep);color:#fff;font-weight:800;font-size:.88rem}
+.topbar .wrap{display:flex;gap:10px;justify-content:center;align-items:center;padding-top:8px;padding-bottom:8px;text-align:center;flex-wrap:wrap}
+.topbar b{color:#ffe27a}
+.topbar .dot{width:6px;height:6px;border-radius:50%;background:#7dff8e;flex:none}
+
+/* header */
+header.site{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo-mark{width:52px;height:52px;flex:none}
+.logo-text{line-height:.9;font-family:"Baloo 2",cursive;text-transform:uppercase}
+.logo-text .l1{display:block;font-size:1.12rem;font-weight:800;color:var(--green);letter-spacing:.02em}
+.logo-text .l2{display:block;font-size:1.28rem;font-weight:800;color:var(--red);letter-spacing:.04em}
+.search{flex:1;display:flex;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:4px 6px 4px 16px;min-width:0}
+.search input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font-weight:700;min-width:0;height:40px}
+.search input::placeholder{color:var(--muted)}
+.search button{border:0;background:var(--green);color:#fff;border-radius:999px;padding:0 18px;font-weight:900;cursor:pointer}
+.cart-btn{position:relative;border:0;background:var(--red);color:#fff;border-radius:999px;padding:0 18px;font-weight:900;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 8px 20px rgba(228,35,19,.28)}
+.cart-count{background:#fff;color:var(--red);min-width:24px;height:24px;border-radius:999px;display:grid;place-items:center;font-size:.85rem;padding:0 6px}
+nav.quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 12px}
+nav.quick a{flex:none;text-decoration:none;font-weight:800;font-size:.9rem;background:var(--surface);border:1px solid var(--line);padding:9px 14px;border-radius:999px}
+
+/* hero */
+.hero{padding:28px 0 10px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch}
+.hero-copy{background:linear-gradient(135deg,var(--lime-2),var(--surface));border:1px solid var(--line);border-radius:28px;padding:30px 28px;position:relative;overflow:hidden}
+.hero-copy::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:var(--lime);opacity:.7}
+.hero-copy>*{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;font-weight:900;font-size:.82rem;padding:7px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+h1{font-family:"Baloo 2",cursive;font-size:clamp(2.1rem,5vw,3.4rem);line-height:.98;margin:16px 0 12px;letter-spacing:-.01em}
+h1 .g{color:var(--green)} h1 .r{color:var(--red)}
+.hero-copy p{color:var(--muted);font-weight:700;font-size:1.05rem;max-width:52ch;margin:0 0 20px}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 20px;font-weight:900;text-decoration:none;border:0;cursor:pointer;min-height:48px}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 22px rgba(228,35,19,.25)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.hero-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+.hero-meta div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.hero-meta strong{display:block;font-family:"Baloo 2";font-size:1.05rem;line-height:1}
+.hero-meta span{font-size:.82rem;color:var(--muted);font-weight:800}
+
+.hero-card{background:var(--green);border-radius:28px;padding:22px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:320px}
+.hero-card::before{content:"";position:absolute;inset:auto -30px -60px auto;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.14)}
+.hero-visual{display:flex;justify-content:center;padding:8px 0}
+.hero-visual svg{width:min(300px,80%);height:auto;filter:drop-shadow(0 18px 20px rgba(0,0,0,.22))}
+.hero-card h2{font-family:"Baloo 2";font-size:1.5rem;line-height:1.05;margin:0 0 6px}
+.hero-card p{margin:0;color:#eaffea;font-weight:700}
+.hero-card .addr{margin-top:14px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 14px;font-weight:800;font-size:.92rem}
+
+/* status / hours */
+.status-pill{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:.82rem;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff}
+.status-pill .dot{width:8px;height:8px;border-radius:50%;background:#7dff8e;flex:none}
+.status-pill.closed .dot{background:#ff9d94}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hour-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+.hour-card h3{margin:0 0 4px;font-family:"Baloo 2";font-size:1.25rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hour-card .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-weight:800}
+.hour-card .row:last-of-type{border-bottom:0}
+.hour-card .row span{color:var(--muted)}
+.hour-card .row strong{white-space:nowrap}
+.status-tag{font-size:.72rem;font-weight:900;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em;background:var(--lime);color:var(--green-deep)}
+.status-tag.closed{background:#ffe3de;color:var(--red-dark)}
+.hour-note{margin:10px 0 0;color:var(--muted);font-weight:700;font-size:.9rem}
+.closed-banner{display:none;background:#fdeceb;border:2px solid var(--red);color:#7a0d05;border-radius:16px;padding:14px 16px;font-weight:800;margin-bottom:14px}
+.closed-banner.show{display:block}
+.closed-banner strong{color:var(--red-dark)}
+.add:disabled{background:#c9d6c2;color:#5b6b58;cursor:not-allowed}
+.drawer-closed{display:none;margin:0 18px;padding:12px 14px;background:#fdeceb;border:1px solid var(--red);border-radius:14px;color:#7a0d05;font-weight:800;font-size:.92rem}
+.drawer-closed.show{display:block}
+@media (prefers-color-scheme: dark){
+  .closed-banner,.drawer-closed{background:#3a1512;color:#ffd9d4;border-color:var(--red)}
+  .closed-banner strong{color:#ffb3ab}
+  .status-tag.closed{background:#3a1512;color:#ffb3ab}
+}
+
+/* benefits */
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 6px}
+.benefit{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.benefit .ic{width:44px;height:44px;flex:none;border-radius:12px;background:var(--lime);display:grid;place-items:center;font-size:1.3rem}
+.benefit strong{display:block;line-height:1.2}
+.benefit span{color:var(--muted);font-weight:700;font-size:.9rem}
+
+/* shop */
+.section{padding:28px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.section-head h2{font-family:"Baloo 2";font-size:1.9rem;line-height:1;margin:0}
+.section-head p{margin:4px 0 0;color:var(--muted);font-weight:700}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.cat{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:900;cursor:pointer}
+.cat.active{background:var(--green);border-color:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease, box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.thumb{height:118px;display:grid;place-items:center;font-size:3.2rem;position:relative}
+.thumb.t1{background:#e6f7d4}.thumb.t2{background:#fff1c9}.thumb.t3{background:#ffe3de}.thumb.t4{background:#dff2ff}.thumb.t5{background:#f3e2ff}.thumb.t6{background:#ffe9f3}
+.badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:.72rem;font-weight:900;padding:5px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat-label{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--green)}
+.card h3{margin:0;font-size:1rem;line-height:1.25}
+.unit{color:var(--muted);font-weight:700;font-size:.86rem}
+.price-row{margin-top:auto;display:flex;align-items:end;justify-content:space-between;gap:8px;padding-top:8px}
+.old{color:var(--muted);text-decoration:line-through;font-size:.82rem;font-weight:700;display:block}
+.price{font-family:"Baloo 2";font-size:1.35rem;line-height:1;color:var(--ink)}
+.add{border:0;background:var(--green);color:#fff;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer;white-space:nowrap}
+.add:active{transform:scale(.97)}
+.qty-ctrl{display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.qty-ctrl button{width:36px;height:36px;min-height:36px;border-radius:50%;border:0;background:var(--surface);font-weight:900;cursor:pointer;font-size:1.05rem}
+.qty-ctrl span{min-width:22px;text-align:center;font-weight:900}
+.empty{grid-column:1/-1;text-align:center;padding:36px 16px;background:var(--surface);border:1px dashed var(--line);border-radius:20px;color:var(--muted);font-weight:800}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+.step .num{width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:1.2rem;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-family:"Baloo 2"}
+.step p{margin:0;color:var(--muted);font-weight:700}
+
+/* delivery */
+.delivery{background:var(--green-deep);color:#fff;border-radius:28px;padding:26px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;overflow:hidden}
+.delivery h2{font-family:"Baloo 2";font-size:1.9rem;line-height:1;margin:0 0 10px}
+.delivery p{color:#dff5d8;font-weight:700;margin:0 0 14px}
+.delivery ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.delivery li{display:flex;gap:10px;font-weight:800;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px}
+.delivery .box{background:#fff;color:#172515;border-radius:20px;padding:20px}
+.delivery .box h3{margin:0 0 8px;font-family:"Baloo 2";color:var(--green-dark)}
+.delivery .box p{color:#44523f}
+.delivery .box a{display:inline-flex;margin-top:10px;background:#25d366;color:#062b12;text-decoration:none;font-weight:900;padding:12px 16px;border-radius:999px}
+
+/* footer */
+footer{margin-top:34px;border-top:1px solid var(--line);padding:26px 0 90px;color:var(--muted);font-weight:700}
+footer .cols{display:grid;grid-template-columns:1.1fr .8fr .8fr 1.1fr;gap:18px}
+footer strong{color:var(--ink)}
+footer a{color:var(--green-dark);font-weight:900}
+.copyright{margin-top:28px;background:var(--green-deep);color:#fff;text-align:center;padding:20px 16px;border-radius:18px;font-family:"Baloo 2",cursive;font-size:clamp(1.25rem,3.5vw,1.6rem);font-weight:800;letter-spacing:.02em;line-height:1.2;box-shadow:0 12px 28px rgba(11,77,24,.28);border:2px solid var(--green)}
+.copyright .name{color:#ffe27a;font-size:1.15em;white-space:nowrap}
+
+/* floating cart mobile */
+.float-cart{position:fixed;left:14px;right:14px;bottom:14px;z-index:50;display:none;background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 18px;font-weight:900;box-shadow:0 16px 34px rgba(0,0,0,.28);cursor:pointer;align-items:center;justify-content:space-between;gap:10px}
+.float-cart.show{display:flex}
+
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(8,20,8,.55);z-index:60;opacity:0;pointer-events:none;transition:.2s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);background:var(--surface);z-index:61;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.25)}
+.drawer.open{transform:translateX(0)}
+.drawer-head{padding:18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.drawer-head h2{margin:0;font-family:"Baloo 2";font-size:1.4rem}
+.close{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-size:1.2rem}
+.progress-wrap{padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.progress-wrap p{margin:0 0 8px;font-weight:800;font-size:.92rem}
+.progress{height:12px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);width:0%;transition:width .25s}
+.progress-wrap.ok p{color:var(--green-dark)}
+.cart-items{flex:1;overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.cart-item{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:10px}
+.cart-item .e{font-size:1.7rem;text-align:center}
+.cart-item strong{font-size:.92rem;line-height:1.2;display:block}
+.cart-item span{color:var(--muted);font-weight:700;font-size:.84rem}
+.cart-item .sub{font-weight:900;text-align:right;font-size:.92rem}
+.remove{border:0;background:transparent;color:var(--red);font-weight:900;cursor:pointer;min-height:36px;padding:4px 6px;font-size:.82rem}
+.form{padding:14px 18px;border-top:1px solid var(--line);display:grid;gap:10px}
+.form label{font-weight:900;font-size:.86rem;display:grid;gap:5px}
+.form input,.form select,.form textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--surface);color:var(--ink);font-weight:700}
+.totals{display:grid;gap:4px;font-weight:800}
+.totals .row{display:flex;justify-content:space-between}
+.totals .total{font-family:"Baloo 2";font-size:1.25rem;border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
+.finish{background:#25d366;color:#052e14;border:0;border-radius:999px;padding:15px;font-weight:900;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.finish:disabled{background:#c9d6c2;color:#6b7a66;cursor:not-allowed}
+.hint{font-size:.82rem;color:var(--muted);font-weight:700;text-align:center;margin:0}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:#142614;color:#fff;padding:12px 16px;border-radius:999px;font-weight:900;z-index:80;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;max-width:92vw;text-overflow:ellipsis;overflow:hidden}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .hero-grid,.delivery,.hours{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .header-in{flex-wrap:wrap}
+  .search{order:3;flex-basis:100%}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .benefits,.steps{grid-template-columns:1fr}
+  .hero-copy{padding:22px 18px}
+  .thumb{height:96px;font-size:2.6rem}
+  .price{font-size:1.18rem}
+  .add{padding:9px 11px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><span class="status-pill" id="topStatus"><span class="dot"></span><span id="topStatusText">Verificando horário…</span></span><span>Entrega <b>só na região</b> do mercadinho</span><span aria-hidden="true">•</span><span>Pedido mínimo <b>R$ 50,00</b></span><span aria-hidden="true">•</span><span>Entregas das <b>7:00 às 17:00</b></span><span aria-hidden="true">•</span><span>Jardim Primavera — Camaragibe</span></div></div>
+
+<header class="site">
+  <div class="wrap">
+    <div class="header-in">
+      <a class="logo" href="#" aria-label="Mercadinho Opção — início">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 14h8l4 26h30l6-20H18" fill="none" stroke="#1da631" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="50" r="5" fill="#1da631"/><circle cx="46" cy="50" r="5" fill="#1da631"/><circle cx="42" cy="12" r="9" fill="#e42313"/><path d="M42 4c1-3 4-4 6-4-0 3-2 5-4 6" fill="#1da631"/><path d="M44 3c3-2 6-1 7 0-1 2-4 3-6 2" fill="#2ec44a"/></svg>
+        <span class="logo-text"><span class="l1">Mercadinho</span><span class="l2">Opção</span></span>
+      </a>
+      <div class="search" role="search">
+        <input id="searchInput" type="search" placeholder="Buscar arroz, leite, banana, sabão..." aria-label="Buscar produtos">
+        <button id="searchBtn" type="button">Buscar</button>
+      </div>
+      <button class="cart-btn" id="openCartTop" type="button" aria-label="Abrir carrinho">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h3l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="21" r="1.6" fill="white"/><circle cx="18" cy="21" r="1.6" fill="white"/></svg>
+        Carrinho <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+    <nav class="quick" aria-label="Atalhos">
+      <a href="#produtos">🛒 Produtos</a><a href="#como-funciona">Como funciona</a><a href="#horarios">Horários</a><a href="#entrega">Entrega e região</a><a href="#contato">Endereço e WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill">Seu mercadinho do bairro</span>
+        <h1>Compras do dia a dia, <span class="g">sem sair</span> <span class="r">de casa.</span></h1>
+        <p>Monte seu carrinho aqui no site, finalize pelo WhatsApp e a nossa equipe separa tudo para você. Entregamos na região do mercadinho em pedidos a partir de <strong>R$ 50,00</strong>.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-red" href="#produtos">Ver produtos e montar pedido</a>
+          <button class="btn btn-ghost" type="button" id="heroCartBtn">Abrir meu carrinho</button>
+        </div>
+        <div class="hero-meta">
+          <div><strong>R$ 50,00</strong><span>pedido mínimo p/ entrega</span></div>
+          <div><strong>Só na região</strong><span>Jardim Primavera e arredores</span></div>
+          <div><strong>Pelo WhatsApp</strong><span>pagamento acertado por lá</span></div>
+          <div><strong>7:00 às 17:00</strong><span>horário de entregas (dom. até 11:00)</span></div>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Mercadinho Opção">
+        <div class="hero-visual">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Carrinho de compras verde com maçã vermelha">
+            <ellipse cx="160" cy="172" rx="110" ry="10" fill="rgba(0,0,0,.18)"/>
+            <path d="M52 42h26l16 84h132l22-62H92" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+            <circle cx="112" cy="152" r="14" fill="#fff"/><circle cx="214" cy="152" r="14" fill="#fff"/>
+            <circle cx="188" cy="52" r="34" fill="#e42313"/>
+            <path d="M188 22c2-10 10-15 18-16-1 10-7 16-14 19" fill="#0b4d18"/>
+            <path d="M192 18c8-8 18-8 24-5-3 8-12 12-20 10" fill="#7dff8e"/>
+            <rect x="118" y="74" width="34" height="42" rx="6" fill="#ffc531"/><rect x="158" y="66" width="30" height="50" rx="6" fill="#fff"/><rect x="196" y="78" width="28" height="38" rx="6" fill="#dff5b8"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Fresco, completo e pertinho de você</h2>
+          <p>Hortifruti, mercearia, bebidas, carnes, padaria e limpeza — tudo em um só pedido.</p>
+          <div class="addr">📍 Av. Tiradentes, nº 401 — Jardim Primavera, Camaragibe</div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap benefits">
+      <div class="benefit"><div class="ic">🚲</div><div><strong>Entrega na região</strong><span>Atendemos Jardim Primavera e bairros próximos ao mercadinho.</span></div></div>
+      <div class="benefit"><div class="ic">💬</div><div><strong>Finalize pelo WhatsApp</strong><span>Seu pedido chega prontinho no (81) 3090-9421 para separar e acertar o pagamento.</span></div></div>
+      <div class="benefit"><div class="ic">🍎</div><div><strong>Produtos fresquinhos</strong><span>Seleção do dia a dia com preço bom para a família.</span></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="produtos">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2>Produtos</h2><p>Toque em “Adicionar” para montar seu carrinho. Preços em reais.</p></div>
+      </div>
+      <div style="background:var(--lime-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:800;color:var(--ink);margin-bottom:6px">ℹ️ Vitrine inicial do site: ao finalizar, a equipe confirma no WhatsApp a disponibilidade e os preços do dia antes de separar seu pedido.</div>
+      <div class="closed-banner" id="closedBanner" role="alert">⏰ <strong>Pedidos para entrega encerrados no momento.</strong> <span id="closedBannerText">As entregas acontecem das 7:00 às 17:00 (domingo até as 11:00). Volte dentro do horário para fazer seu pedido — a loja segue aberta para compras presenciais nos horários abaixo.</span></div>
+      <div class="cats" id="cats" role="tablist" aria-label="Categorias"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="como-funciona" style="padding-top:6px">
+    <div class="wrap">
+      <div class="section-head"><div><h2>Como funciona</h2><p>Em 3 passos simples, sem cadastro.</p></div></div>
+      <div class="steps">
+        <article class="step"><div class="num">1</div><h3>Monte seu carrinho</h3><p>Escolha os produtos aqui no site e adicione as quantidades que você precisa.</p></article>
+        <article class="step"><div class="num">2</div><h3>Finalize no WhatsApp</h3><p>Ao finalizar, a lista completa — produto, quantidade, preço e total — é enviada para o WhatsApp do mercadinho.</p></article>
+        <article class="step"><div class="num">3</div><h3>Acerte e receba</h3><p>Você finaliza o pagamento pelo WhatsApp, nossa equipe separa os produtos e entrega na sua casa, na região.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="horarios" style="padding-top:6px">
+    <div class="wrap">
+      <div class="section-head"><div><h2>Horários</h2><p>Funcionamento da loja e horário para fazer pedidos com entrega.</p></div></div>
+      <div class="hours">
+        <article class="hour-card">
+          <h3>🏪 Mercadinho <span class="status-tag" id="storeStatus">…</span></h3>
+          <div class="row"><span>Segunda a sábado</span><strong>7:00 às 19:00</strong></div>
+          <div class="row"><span>Domingo</span><strong>7:00 às 12:00</strong></div>
+          <p class="hour-note" id="storeNote"></p>
+        </article>
+        <article class="hour-card">
+          <h3>🚲 Entregas <span class="status-tag" id="deliveryStatus">…</span></h3>
+          <div class="row"><span>Segunda a sábado</span><strong>7:00 às 17:00</strong></div>
+          <div class="row"><span>Domingo</span><strong>7:00 às 11:00</strong></div>
+          <p class="hour-note" id="deliveryNote"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:6px">
+    <div class="wrap">
+      <div class="delivery" id="entrega">
+        <div>
+          <h2>Entrega a partir de R$ 50,00 — só na região</h2>
+          <p>Para manter a entrega rápida e com qualidade, atendemos somente a região onde fica o mercadinho.</p>
+          <ul>
+            <li>✅ Pedido mínimo para entrega: <strong>&nbsp;R$ 50,00</strong></li>
+            <li>✅ Área atendida: Jardim Primavera e arredores, em Camaragibe</li>
+            <li>✅ Pedidos abaixo de R$ 50,00: retire na loja</li>
+            <li>🕖 Horário de entregas: seg. a sáb. das 7:00 às 17:00 · domingo das 7:00 às 11:00</li>
+            <li>⏰ Fora do horário de entregas, o site não aceita pedidos — volte dentro do horário</li>
+          </ul>
+        </div>
+        <div class="box" id="contato">
+          <h3>Onde estamos</h3>
+          <p><strong>Av. Tiradentes, nº 401</strong><br>Jardim Primavera — Camaragibe</p>
+          <p><strong>WhatsApp para pedidos:</strong><br>(81) 3090-9421</p>
+          <p><strong>Horários:</strong><br>Loja: seg. a sáb. 7:00–19:00 · dom. 7:00–12:00<br>Entregas: seg. a sáb. 7:00–17:00 · dom. 7:00–11:00</p>
+          <a href="https://wa.me/558130909421?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Mercadinho%20Op%C3%A7%C3%A3o%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div><strong style="font-family:'Baloo 2';font-size:1.15rem"><span style="color:var(--green)">MERCADINHO</span> <span style="color:var(--red)">OPÇÃO</span></strong><br>Seu mercadinho do bairro, agora também online. Monte seu pedido e finalize pelo WhatsApp.</div>
+    <div><strong>Endereço</strong><br>Av. Tiradentes, nº 401<br>Jardim Primavera, Camaragibe</div>
+    <div><strong>Pedidos</strong><br>WhatsApp: <a href="https://wa.me/558130909421" target="_blank" rel="noopener">(81) 3090-9421</a><br>Entrega a partir de R$ 50,00<br>Somente na região</div>
+    <div><strong>Horários</strong><br>Loja: seg. a sáb., 7:00 às 19:00<br>Domingo: 7:00 às 12:00<br>Entregas: seg. a sáb., 7:00 às 17:00<br>Domingo: entregas até as 11:00</div>
+  </div>
+  <div class="wrap"><div class="copyright">@copyright : <span class="name">Igor Gauford</span></div></div>
+</footer>
+
+<button class="float-cart" id="floatCart" type="button"><span>🛒 Ver carrinho • <span id="floatCount">0 itens</span></span><span id="floatTotal">R$ 0,00</span></button>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho de compras" aria-hidden="true">
+  <div class="drawer-head"><h2>Seu carrinho</h2><button class="close" id="closeCart" type="button" aria-label="Fechar carrinho">✕</button></div>
+  <div class="progress-wrap" id="progressWrap">
+    <p id="progressText">Adicione R$ 50,00 para liberar a entrega</p>
+    <div class="progress"><i id="progressBar"></i></div>
+  </div>
+  <div class="drawer-closed" id="drawerClosed">⏰ <strong>Pedidos encerrados no momento.</strong> Entregas: seg. a sáb. das 7:00 às 17:00 e domingo das 7:00 às 11:00. Seu carrinho fica salvo aqui — volte dentro do horário para finalizar.</div>
+  <div class="cart-items" id="cartItems"></div>
+  <form class="form" id="checkoutForm">
+    <label>Seu nome<input id="custName" type="text" placeholder="Ex.: Maria Silva" autocomplete="name"></label>
+    <label>Endereço de entrega<input id="custAddr" type="text" placeholder="Rua, número, bairro — na região do mercadinho"></label>
+    <label>Forma de pagamento (acertar no WhatsApp)
+      <select id="custPay"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro na entrega</option><option>Acertar pelo WhatsApp</option></select>
+    </label>
+    <label>Observações (opcional)<textarea id="custNote" rows="2" placeholder="Ex.: ponto de referência, troco para quanto..."></textarea></label>
+    <div class="totals">
+      <div class="row"><span>Subtotal</span><span id="subTotal">R$ 0,00</span></div>
+      <div class="row total"><span>Total do pedido</span><span id="grandTotal">R$ 0,00</span></div>
+    </div>
+    <button class="finish" id="finishBtn" type="submit">💬 Finalizar pedido no WhatsApp</button>
+    <p class="hint">Ao finalizar, você será levado ao WhatsApp <strong>(81) 3090-9421</strong> com a lista completa do pedido para confirmar o pagamento e a entrega.</p>
+  </form>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var PRODUCTS=[
+ {id:1,name:"Arroz Branco Tipo 1",unit:"Pacote 5 kg",price:24.90,old:28.90,cat:"mercearia",emoji:"🍚",cls:"t2",offer:true},
+ {id:2,name:"Feijão Carioca",unit:"Pacote 1 kg",price:8.49,cat:"mercearia",emoji:"🫘",cls:"t2"},
+ {id:3,name:"Óleo de Soja",unit:"Garrafa 900 ml",price:6.99,cat:"mercearia",emoji:"🫙",cls:"t2"},
+ {id:4,name:"Açúcar Cristal",unit:"Pacote 1 kg",price:4.29,cat:"mercearia",emoji:"🧂",cls:"t4"},
+ {id:5,name:"Café Torrado e Moído",unit:"Pacote 500 g",price:16.90,old:19.90,cat:"mercearia",emoji:"☕",cls:"t3",offer:true},
+ {id:6,name:"Macarrão Espaguete",unit:"Pacote 500 g",price:4.99,cat:"mercearia",emoji:"🍝",cls:"t2"},
+ {id:7,name:"Farinha de Mandioca",unit:"Pacote 1 kg",price:6.49,cat:"mercearia",emoji:"🌾",cls:"t2"},
+ {id:8,name:"Leite Integral UHT",unit:"Caixa 1 L",price:5.49,cat:"mercearia",emoji:"🥛",cls:"t4"},
+ {id:9,name:"Ovos Brancos",unit:"Cartela c/ 12 un.",price:13.90,old:15.90,cat:"mercearia",emoji:"🥚",cls:"t2",offer:true},
+ {id:10,name:"Banana Prata",unit:"Preço por kg",price:6.99,cat:"hortifruti",emoji:"🍌",cls:"t1"},
+ {id:11,name:"Maçã Gala",unit:"Preço por kg",price:11.90,cat:"hortifruti",emoji:"🍎",cls:"t3"},
+ {id:12,name:"Tomate",unit:"Preço por kg",price:7.49,cat:"hortifruti",emoji:"🍅",cls:"t3"},
+ {id:13,name:"Batata Inglesa",unit:"Preço por kg",price:5.99,cat:"hortifruti",emoji:"🥔",cls:"t1"},
+ {id:14,name:"Cebola",unit:"Preço por kg",price:4.99,cat:"hortifruti",emoji:"🧅",cls:"t1"},
+ {id:15,name:"Alface Crespa",unit:"Unidade",price:3.49,cat:"hortifruti",emoji:"🥬",cls:"t1"},
+ {id:16,name:"Frango Inteiro Congelado",unit:"Preço por kg",price:12.90,cat:"carnes",emoji:"🍗",cls:"t3"},
+ {id:17,name:"Carne Moída Bovina",unit:"Preço por kg",price:32.90,cat:"carnes",emoji:"🥩",cls:"t3"},
+ {id:18,name:"Queijo Mussarela Fatiado",unit:"Pacote 500 g",price:19.90,cat:"carnes",emoji:"🧀",cls:"t2"},
+ {id:19,name:"Presunto Fatiado",unit:"Pacote 500 g",price:14.90,cat:"carnes",emoji:"🍖",cls:"t6"},
+ {id:20,name:"Pão Francês",unit:"Preço por kg",price:14.90,cat:"padaria",emoji:"🥖",cls:"t2"},
+ {id:21,name:"Pão de Forma",unit:"Pacote 500 g",price:8.99,cat:"padaria",emoji:"🍞",cls:"t2"},
+ {id:22,name:"Bolo Caseiro (fatia generosa)",unit:"Unidade",price:7.99,cat:"padaria",emoji:"🍰",cls:"t6"},
+ {id:23,name:"Refrigerante Cola",unit:"Garrafa 2 L",price:9.99,old:11.99,cat:"bebidas",emoji:"🥤",cls:"t3",offer:true},
+ {id:24,name:"Suco de Laranja Integral",unit:"Garrafa 1 L",price:7.99,cat:"bebidas",emoji:"🧃",cls:"t2"},
+ {id:25,name:"Água Mineral sem Gás",unit:"Garrafa 1,5 L",price:2.99,cat:"bebidas",emoji:"💧",cls:"t4"},
+ {id:26,name:"Cerveja Pilsen Lata",unit:"350 ml — venda p/ maiores de 18",price:3.99,cat:"bebidas",emoji:"🍺",cls:"t2"},
+ {id:27,name:"Sabão em Pó",unit:"Caixa 800 g",price:11.90,cat:"limpeza",emoji:"🧺",cls:"t4"},
+ {id:28,name:"Detergente Neutro",unit:"Frasco 500 ml",price:2.49,cat:"limpeza",emoji:"🧴",cls:"t4"},
+ {id:29,name:"Papel Higiênico Folha Dupla",unit:"Pacote c/ 12 rolos",price:14.90,old:17.90,cat:"limpeza",emoji:"🧻",cls:"t5",offer:true},
+ {id:30,name:"Amaciante Concentrado",unit:"Frasco 500 ml",price:9.90,cat:"limpeza",emoji:"🌸",cls:"t6"}
+];
+var CATS=[
+ {id:"todos",label:"Todos"},
+ {id:"ofertas",label:"🔥 Ofertas"},
+ {id:"hortifruti",label:"🍎 Hortifruti"},
+ {id:"mercearia",label:"🛒 Mercearia"},
+ {id:"carnes",label:"🥩 Carnes & Frios"},
+ {id:"padaria",label:"🥖 Padaria"},
+ {id:"bebidas",label:"🥤 Bebidas"},
+ {id:"limpeza",label:"🧹 Limpeza & Casa"}
+];
+var CATNAME={hortifruti:"Hortifruti",mercearia:"Mercearia",carnes:"Carnes & Frios",padaria:"Padaria",bebidas:"Bebidas",limpeza:"Limpeza & Casa"};
+var MINIMO=50, WHATS="558130909421";
+var cart={}; var activeCat="todos"; var query="";
+/* Horários (minutos desde meia-noite, hora local do aparelho) */
+var LOJA_ABRE=7*60, LOJA_FECHA_SEMANA=19*60, LOJA_FECHA_DOM=12*60;
+var ENTREGA_ABRE=7*60, ENTREGA_FECHA_SEMANA=17*60, ENTREGA_FECHA_DOM=11*60;
+var ordersOpen=true;
+function fmtH(mins){var h=Math.floor(mins/60),m=mins%60;return h+":"+(m<10?"0":"")+m;}
+function schedule(now){
+  var mins=now.getHours()*60+now.getMinutes(), dom=now.getDay()===0;
+  var lojaFecha=dom?LOJA_FECHA_DOM:LOJA_FECHA_SEMANA;
+  var entFecha=dom?ENTREGA_FECHA_DOM:ENTREGA_FECHA_SEMANA;
+  return {
+    storeOpen: mins>=LOJA_ABRE && mins<lojaFecha, lojaFecha:lojaFecha,
+    deliveryOpen: mins>=ENTREGA_ABRE && mins<entFecha, entFecha:entFecha, mins:mins
+  };
+}
+function updateSchedule(){
+  var s=schedule(new Date());
+  ordersOpen=s.deliveryOpen;
+  var top=byId("topStatus"), topText=byId("topStatusText");
+  top.classList.toggle("closed",!s.deliveryOpen);
+  if(s.deliveryOpen){topText.textContent="Aberto agora · entregas até as "+fmtH(s.entFecha);}
+  else if(s.storeOpen){topText.textContent="Loja aberta · pedidos de entrega encerrados por hoje";}
+  else{topText.textContent="Fechado agora · abrimos às 7:00";}
+  var st=byId("storeStatus");
+  st.textContent=s.storeOpen?"Aberto agora":"Fechado agora";
+  st.classList.toggle("closed",!s.storeOpen);
+  byId("storeNote").textContent=s.storeOpen
+    ? "Estamos abertos — hoje a loja funciona até as "+fmtH(s.lojaFecha)+"."
+    : "A loja está fechada agora. Abrimos todos os dias às 7:00.";
+  var dt=byId("deliveryStatus");
+  dt.textContent=s.deliveryOpen?"Aceitando pedidos":"Pedidos encerrados";
+  dt.classList.toggle("closed",!s.deliveryOpen);
+  byId("deliveryNote").textContent=s.deliveryOpen
+    ? "Você pode montar e finalizar seu pedido agora — hoje as entregas vão até as "+fmtH(s.entFecha)+"."
+    : (s.mins<ENTREGA_ABRE
+        ? "Os pedidos de entrega abrem hoje às 7:00."
+        : "O horário de entregas de hoje já encerrou ("+fmtH(s.entFecha)+"). Amanhã os pedidos reabrem às 7:00.");
+  byId("closedBanner").classList.toggle("show",!s.deliveryOpen);
+  byId("drawerClosed").classList.toggle("show",!s.deliveryOpen);
+  renderGrid(); renderCart();
+}
+function money(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+function byId(id){return document.getElementById(id);}
+function toast(msg){var t=byId("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2200);}
+function renderCats(){
+  byId("cats").innerHTML=CATS.map(function(c){return '<button type="button" class="cat'+(activeCat===c.id?" active":"")+'" data-cat="'+c.id+'">'+c.label+'</button>';}).join("");
+  var btns=byId("cats").querySelectorAll(".cat");
+  for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(){activeCat=this.getAttribute("data-cat");renderCats();renderGrid();});}
+}
+function filtered(){
+  return PRODUCTS.filter(function(p){
+    var okCat = activeCat==="todos" ? true : (activeCat==="ofertas" ? !!p.offer : p.cat===activeCat);
+    var okQ = !query || (p.name+" "+CATNAME[p.cat]).toLowerCase().indexOf(query.toLowerCase())>-1;
+    return okCat && okQ;
+  });
+}
+function renderGrid(){
+  var list=filtered(), grid=byId("grid");
+  if(!list.length){grid.innerHTML='<div class="empty">Nenhum produto encontrado. Tente outro nome ou categoria.</div>';return;}
+  grid.innerHTML=list.map(function(p){
+    var q=cart[p.id]||0;
+    var ctrl;
+    if(q===0){
+      ctrl = ordersOpen
+        ? '<button type="button" class="add" data-add="'+p.id+'">+ Adicionar</button>'
+        : '<button type="button" class="add" disabled>⏰ Encerrado</button>';
+    }else{
+      ctrl = '<div class="qty-ctrl"><button type="button" data-dec="'+p.id+'" aria-label="Diminuir">−</button><span>'+q+'</span><button type="button" data-inc="'+p.id+'" aria-label="Aumentar"'+(ordersOpen?"":" disabled")+'>+</button></div>';
+    }
+    return '<article class="card"><div class="thumb '+p.cls+'"><span aria-hidden="true">'+p.emoji+'</span>'+(p.offer?'<span class="badge">Oferta</span>':"")+'</div>'
+      +'<div class="card-body"><span class="cat-label">'+CATNAME[p.cat]+'</span><h3>'+p.name+'</h3><span class="unit">'+p.unit+'</span>'
+      +'<div class="price-row"><div>'+(p.old?'<span class="old">'+money(p.old)+'</span>':"")+'<span class="price">'+money(p.price)+'</span></div>'+ctrl+'</div></div></article>';
+  }).join("");
+  bindGrid();
+}
+function bindGrid(){
+  var grid=byId("grid");
+  grid.querySelectorAll("[data-add]").forEach(function(b){b.addEventListener("click",function(){changeQty(+b.getAttribute("data-add"),1,true);});});
+  grid.querySelectorAll("[data-inc]").forEach(function(b){b.addEventListener("click",function(){changeQty(+b.getAttribute("data-inc"),1,false);});});
+  grid.querySelectorAll("[data-dec]").forEach(function(b){b.addEventListener("click",function(){changeQty(+b.getAttribute("data-dec"),-1,false);});});
+}
+function cartEntries(){return Object.keys(cart).map(function(k){var p=PRODUCTS.find(function(x){return x.id==k;});return {p:p,q:cart[k]};}).filter(function(e){return e.q>0;});}
+function totals(){var e=cartEntries();var total=e.reduce(function(s,x){return s+x.p.price*x.q;},0);var count=e.reduce(function(s,x){return s+x.q;},0);return {total:total,count:count,entries:e};}
+function changeQty(id,delta,notify){
+  if(delta>0 && !ordersOpen){toast("Pedidos encerrados — entregas: seg. a sáb. 7:00–17:00, dom. 7:00–11:00");return;}
+  cart[id]=Math.max(0,(cart[id]||0)+delta);
+  if(cart[id]===0) delete cart[id];
+  if(notify && delta>0){var p=PRODUCTS.find(function(x){return x.id===id;});toast("Adicionado: "+p.name);}
+  renderGrid(); renderCart();
+}
+function renderCart(){
+  var t=totals();
+  byId("cartCount").textContent=t.count;
+  byId("floatCount").textContent=t.count+(t.count===1?" item":" itens");
+  byId("floatTotal").textContent=money(t.total);
+  byId("floatCart").classList.toggle("show", t.count>0);
+  var pct=Math.min(100,(t.total/MINIMO)*100);
+  byId("progressBar").style.width=pct+"%";
+  var wrap=byId("progressWrap");
+  if(t.total>=MINIMO){wrap.classList.add("ok");byId("progressText").textContent="✅ Você atingiu o mínimo de "+money(MINIMO)+" — entrega liberada na região!";}
+  else{wrap.classList.remove("ok");byId("progressText").textContent="Faltam "+money(MINIMO-t.total)+" para atingir o pedido mínimo de entrega ("+money(MINIMO)+")";}
+  var box=byId("cartItems");
+  if(!t.entries.length){box.innerHTML='<div class="empty">Seu carrinho está vazio.<br>Adicione produtos para começar seu pedido.</div>';}
+  else{
+    box.innerHTML=t.entries.map(function(e){
+      return '<div class="cart-item"><div class="e" aria-hidden="true">'+e.p.emoji+'</div><div><strong>'+e.p.name+'</strong><span>'+e.p.unit+' • '+money(e.p.price)+'</span><div class="qty-ctrl" style="margin-top:6px"><button type="button" data-cdec="'+e.p.id+'" aria-label="Diminuir">−</button><span>'+e.q+'</span><button type="button" data-cinc="'+e.p.id+'" aria-label="Aumentar"'+(ordersOpen?"":" disabled")+'>+</button></div></div><div><div class="sub">'+money(e.p.price*e.q)+'</div><button type="button" class="remove" data-rem="'+e.p.id+'">Remover</button></div></div>';
+    }).join("");
+    box.querySelectorAll("[data-cinc]").forEach(function(b){b.addEventListener("click",function(){changeQty(+b.getAttribute("data-cinc"),1,false);});});
+    box.querySelectorAll("[data-cdec]").forEach(function(b){b.addEventListener("click",function(){changeQty(+b.getAttribute("data-cdec"),-1,false);});});
+    box.querySelectorAll("[data-rem]").forEach(function(b){b.addEventListener("click",function(){delete cart[b.getAttribute("data-rem")];renderGrid();renderCart();});});
+  }
+  byId("subTotal").textContent=money(t.total);
+  byId("grandTotal").textContent=money(t.total);
+  var btn=byId("finishBtn");
+  if(!ordersOpen){btn.disabled=true;btn.textContent="⏰ Pedidos encerrados — fora do horário de entrega";}
+  else if(t.count===0){btn.disabled=true;btn.textContent="Carrinho vazio — adicione produtos";}
+  else if(t.total<MINIMO){btn.disabled=true;btn.textContent="Faltam "+money(MINIMO-t.total)+" para entrega (mín. "+money(MINIMO)+")";}
+  else{btn.disabled=false;btn.textContent="💬 Finalizar pedido no WhatsApp";}
+}
+function openCart(){byId("drawer").classList.add("open");byId("overlay").classList.add("open");byId("drawer").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
+function closeCart(){byId("drawer").classList.remove("open");byId("overlay").classList.remove("open");byId("drawer").setAttribute("aria-hidden","true");document.body.style.overflow="";}
+byId("openCartTop").addEventListener("click",openCart);
+byId("heroCartBtn").addEventListener("click",openCart);
+byId("floatCart").addEventListener("click",openCart);
+byId("closeCart").addEventListener("click",closeCart);
+byId("overlay").addEventListener("click",closeCart);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeCart();});
+byId("searchInput").addEventListener("input",function(){query=this.value.trim();renderGrid();});
+byId("searchBtn").addEventListener("click",function(){document.getElementById("produtos").scrollIntoView({behavior:"smooth"});});
+byId("checkoutForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  updateSchedule();
+  if(!ordersOpen){toast("Pedidos encerrados — entregas: seg. a sáb. 7:00–17:00, dom. 7:00–11:00");return;}
+  var t=totals();
+  if(t.count===0 || t.total<MINIMO) return;
+  var name=byId("custName").value.trim(), addr=byId("custAddr").value.trim(), pay=byId("custPay").value, note=byId("custNote").value.trim();
+  var lines=[];
+  lines.push("🛒 *PEDIDO — MERCADINHO OPÇÃO*");
+  lines.push("Site do mercadinho");
+  lines.push("--------------------------------");
+  t.entries.forEach(function(e,i){
+    lines.push((i+1)+". "+e.p.name+" ("+e.p.unit+")");
+    lines.push("    "+e.q+" x "+money(e.p.price)+" = *"+money(e.p.price*e.q)+"*");
+  });
+  lines.push("--------------------------------");
+  lines.push("*TOTAL DO PEDIDO: "+money(t.total)+"*");
+  lines.push("");
+  lines.push("📦 *Entrega:* a partir de R$ 50,00 — somente na região do mercadinho (Jardim Primavera, Camaragibe)");
+  if(name) lines.push("👤 Nome: "+name);
+  if(addr) lines.push("📍 Endereço de entrega: "+addr);
+  lines.push("💳 Pagamento: "+pay+" (finalizar por aqui)");
+  if(note) lines.push("📝 Observações: "+note);
+  lines.push("");
+  lines.push("Por favor, confirme a disponibilidade e os preços do dia.");
+  lines.push("Aguardo a confirmação para finalizar o pagamento. Obrigado!");
+  var url="https://wa.me/"+WHATS+"?text="+encodeURIComponent(lines.join("\n"));
+  window.open(url,"_blank");
+});
+renderCats(); updateSchedule();
+setInterval(updateSchedule,60000);
+</script>
+</body>
+</html>
