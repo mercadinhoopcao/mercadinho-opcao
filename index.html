@@ -38,7 +38,7 @@ button,input,select,textarea{font:inherit}
 button,[role="button"]{min-height:44px}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
 
 /* top bar */
 .topbar{background:var(--green-deep);color:#fff;font-weight:800;font-size:.88rem}
@@ -213,6 +213,42 @@ footer a{color:var(--green-dark);font-weight:900}
 .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:#142614;color:#fff;padding:12px 16px;border-radius:999px;font-weight:900;z-index:80;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;max-width:92vw;text-overflow:ellipsis;overflow:hidden}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* desktop / telas grandes: conteúdo centralizado, proporções equilibradas */
+@media (min-width:901px){
+  .wrap{padding:0 24px}
+  .header-in{gap:20px;padding:16px 0}
+  .search{max-width:620px;margin:0 auto}
+  nav.quick{padding-bottom:14px}
+  .hero{padding:42px 0 16px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:28px}
+  .hero-copy{padding:44px 42px}
+  h1{font-size:clamp(2.6rem,3.6vw,3.7rem)}
+  .hero-copy p{font-size:1.12rem;line-height:1.6}
+  .hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hero-meta div{padding:12px 16px}
+  .hero-card{padding:30px;min-height:400px}
+  .hero-visual svg{width:min(340px,85%)}
+  .hero-card h2{font-size:1.7rem}
+  .benefits{gap:16px;margin:24px 0 10px}
+  .benefit{padding:20px}
+  .section{padding:38px 0}
+  .section-head{margin-bottom:18px}
+  .section-head h2{font-size:2.1rem}
+  .grid{gap:18px}
+  .thumb{height:142px;font-size:3.6rem}
+  .card-body{padding:16px}
+  .card h3{font-size:1.05rem}
+  .price{font-size:1.45rem}
+  .steps{gap:18px}
+  .step{padding:24px}
+  .hour-card{padding:24px}
+  .delivery{padding:34px;gap:28px}
+  .delivery h2{font-size:2.1rem}
+  .delivery .box{padding:24px}
+}
+@media (min-width:641px){
+  .float-cart{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 28px))}
+}
 @media (max-width:900px){
   .grid{grid-template-columns:repeat(3,1fr)}
   .hero-grid,.delivery,.hours{grid-template-columns:1fr}
